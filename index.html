@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Cafeteria Premium | Experiência em café artesanal</title>
+    <meta name="description" content="Descubra uma experiência única de café artesanal em um ambiente sofisticado. Grãos selecionados, torra fresca e atendimento premium.">
+    <meta name="keywords" content="cafeteria premium, café artesanal, café especial, cappuccino, cafeteria de luxo">
+    <meta name="author" content="Cafeteria Premium">
+    <meta name="theme-color" content="#0A0A0A">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Cafeteria Premium - Experiência em café artesanal">
+    <meta property="og:description" content="O verdadeiro sabor do café em um ambiente sofisticado">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23C6A43F'>☕</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-bar">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo.png" alt="Logo Café" class="logo-icon-img">
+                <span>Cafeteria <span>Premium</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Início</a></li>
+                <li><a href="#cardapio">Cardápio</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="cart-icon-btn" onclick="openCart()">
+                    🛒 <span class="cart-count">0</span>
+                </button>
+                <a href="login.html" class="btn btn-outline">Entrar</a>
+                <a href="register.html" class="btn btn-primary">Cadastrar</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+<!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div> <!-- Opcional: fundo com imagem -->
+            <div class="hero-content">
+                <span class="hero-badge">Since 2024</span>
+                <h1>O verdadeiro sabor<br>do café <span>artesanal</span></h1>
+                <p class="hero-subtitle">Grãos selecionados das melhores fazendas, torra fresca diariamente<br>e uma experiência única em cada xícara.</p>
+                <div class="hero-buttons">
+                    <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+                    <a href="register.html" class="btn btn-outline">Começar Agora</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Por que escolher a <span>Cafeteria Premium</span>?</h2>
+                    <p>Qualidade e sofisticação em cada detalhe</p>
+                </div>
+                <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mug-hot" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h3>Grãos Especiais</h3>
+                    <p>Selecionados diretamente das melhores fazendas certificadas</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h3>Baristas Expertos</h3>
+                    <p>Profissionais certificados internacionalmente</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h3>Premiado</h3>
+                    <p>Reconhecido como melhor cafeteria 2024</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck-fast" style="font-size: 2.5rem; color: var(--primary);"></i>
+                    </div>
+                    <h3>Delivery Premium</h3>
+                    <p>Embalagem térmica exclusiva e entrega rápida</p>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="cardapio" class="menu-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nosso <span>Cardápio</span></h2>
+                    <p>Uma seleção especial dos melhores cafés e acompanhamentos</p>
+                </div>
+                <div class="category-tabs">
+                    <button class="category-tab active" data-category="todos">Todos</button>
+                    <button class="category-tab" data-category="cafes">☕ Cafés</button>
+                    <button class="category-tab" data-category="especiais">✨ Especiais</button>
+                    <button class="category-tab" data-category="lanches">🥐 Lanches</button>
+                    <button class="category-tab" data-category="doces">🍰 Doces</button>
+                    <button class="category-tab" data-category="bebidas">🥤 Bebidas</button>
+                </div>
+                <div id="products-container" class="products-grid">
+                    <!-- Produtos carregados via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+                <!-- Sobre Section com Imagem -->
+        <section id="sobre" style="background: var(--gray-100); padding: 4rem 2rem;">
+            <div style="max-width: var(--container-width); margin: 0 auto;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+                    <div data-aos="fade-right">
+                        <img src="https://images.unsplash.com/photo-1495774856032-8b90bbb32b32?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                             alt="Nosso Barista" 
+                             style="width: 100%; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg);">
+                    </div>
+                    <div data-aos="fade-left">
+                        <h2 style="color: var(--primary); margin-bottom: 1rem;">Nossa <span style="color: var(--secondary);">Paixão</span> pelo Café</h2>
+                        <p style="margin-bottom: 1rem; line-height: 1.8;">Há mais de uma década, dedicamos nossas vidas à arte de preparar o café perfeito. Cada xícara conta uma história de dedicação, desde a escolha dos grãos até o momento do serviço.</p>
+                        <p style="margin-bottom: 1rem; line-height: 1.8;">Nossos baristas são verdadeiros artistas, treinados para extrair o melhor de cada grão, criando experiências sensoriais únicas que despertam os sentidos e aquecem a alma.</p>
+                        
+                        <div style="margin-top: 2rem;">
+                            <div style="display: flex; gap: 2rem; margin-bottom: 1rem;">
+                                <div>
+                                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                    <span style="font-weight: 600;"> +10 anos de experiência</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                    <span style="font-weight: 600;"> +50 tipos de café</span>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 2rem;">
+                                <div>
+                                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                    <span style="font-weight: 600;"> +1000 clientes felizes</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-check-circle" style="color: var(--secondary);"></i>
+                                    <span style="font-weight: 600;"> 15 prêmios nacionais</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>O que nossos <span>clientes</span> dizem</h2>
+                    <p>Mais de 5 mil clientes satisfeitos</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <img src="https://ui-avatars.com/api/?name=Maria+Santos&background=2A2A2A&color=C6A43F" alt="Maria Santos" class="testimonial-avatar">
+                        <p class="testimonial-text">"O melhor café que já provei! Ambiente sofisticado e atendimento impecável. Recomendo demais!"</p>
+                        <p class="testimonial-name">Maria Santos</p>
+                        <p class="testimonial-role">Cliente Premium</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://ui-avatars.com/api/?name=Rafael+Lima&background=2A2A2A&color=C6A43F" alt="Rafael Lima" class="testimonial-avatar">
+                        <p class="testimonial-text">"O Cappuccino é divino! Vale cada centavo. Já virei cliente fiel e trago meus amigos sempre."</p>
+                        <p class="testimonial-name">Rafael Lima</p>
+                        <p class="testimonial-role">Cliente Diamante</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="https://ui-avatars.com/api/?name=Juliana+Costa&background=2A2A2A&color=C6A43F" alt="Juliana Costa" class="testimonial-avatar">
+                        <p class="testimonial-text">"O cheesecake é surreal de bom! Ambiente perfeito para trabalhar ou encontrar amigos."</p>
+                        <p class="testimonial-name">Juliana Costa</p>
+                        <p class="testimonial-role">Cliente Ouro</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Receba <span>novidades</span> e ofertas exclusivas</h2>
+                    <p>Inscreva-se e ganhe 10% OFF na sua primeira compra</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); Utils.showToast('Inscrição realizada com sucesso!', 'success')">
+                        <input type="email" placeholder="Seu melhor email" required>
+                        <button type="submit" class="btn btn-primary">Inscrever</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="contato">
+        <div class="container">
+            <div class="footer-grid">
+                                <div class="footer-col">
+                    <h4>Contato</h4>
+
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        (11) 99999-9999
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        contato@cafeteriapremium.com
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Rua do Café, 123 - São Paulo
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Formas de Pagamento</h4>
+
+                    <p>
+                        <i class="fa-solid fa-credit-card"></i>
+                        Todos os cartões
+                    </p>
+
+                    <p>
+                        <i class="fa-brands fa-pix"></i>
+                        Pix
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        Dinheiro
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        
+                        <a href="#" aria-label="Twitter">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                    </div>
+                    <h4>Cafeteria Premium</h4>
+                    <p>O verdadeiro sabor do café artesanal desde 2024</p>
+                </div>
+
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Seu Carrinho</h3>
+            <button class="close-cart" onclick="closeCart()">✕</button>
+        </div>
+        <div id="cart-items-container" class="cart-items">
+            <!-- Itens do carrinho -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">R$ 0,00</strong>
+            </div>
+            <div class="cart-total" style="margin-top: 8px;">
+                <span>Entrega</span>
+                <strong>R$ 4,90</strong>
+            </div>
+            <div class="cart-total" style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 8px;">
+                <span>Total</span>
+                <strong id="cart-total-amount" style="color: var(--primary); font-size: 1.25rem;">R$ 0,00</strong>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="checkout()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Menu Toggle Mobile -->
+    <button class="menu-toggle" onclick="document.querySelector('.dashboard-sidebar')?.classList.toggle('open')">☰</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Cafeteria Premium</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23C6A43F'>☕</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+            padding-top: 80px;
+            background: var(--bg-primary);
+        }
+        .dashboard-sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border-light);
+            position: fixed;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+        .dashboard-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 32px;
+        }
+        .user-profile {
+            padding: 32px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 16px;
+            border: 2px solid var(--primary);
+        }
+        .user-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .user-email {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        .sidebar-menu {
+            padding: 16px 0;
+        }
+        .sidebar-menu-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            font-size: 0.875rem;
+        }
+        .sidebar-menu-item:hover,
+        .sidebar-menu-item.active {
+            background: var(--bg-tertiary);
+            color: var(--primary);
+            border-left: 3px solid var(--primary);
+        }
+        @media (max-width: 768px) {
+            .dashboard-sidebar {
+                transform: translateX(-100%);
+                transition: transform var(--transition-base);
+                z-index: 200;
+            }
+            .dashboard-sidebar.open {
+                transform: translateX(0);
+            }
+            .dashboard-main {
+                margin-left: 0;
+            }
+        }
+        .menu-toggle-dashboard {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 201;
+            background: var(--primary);
+            color: var(--bg-primary);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            font-size: 1.25rem;
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle-dashboard {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        .welcome-header {
+            margin-bottom: 32px;
+        }
+        .welcome-header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        .welcome-header p {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-bar">
+            <a href="index.html" class="logo">
+                <img src="assets/img/logo.png" alt="Logo Café" class="logo-icon-img">
+                <span>Cafeteria <span>Premium</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="#" onclick="logout()">Sair</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="cart-icon-btn" onclick="openCart()">
+                    🛒 <span class="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dashboard-wrapper">
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <img src="" alt="Avatar" class="user-avatar" id="user-avatar">
+                <div class="user-name" id="user-name">Carregando...</div>
+                <div class="user-email" id="user-email"></div>
+            </div>
+            <div class="sidebar-menu">
+                <a href="#" class="sidebar-menu-item active" data-view="dashboard">Dashboard</a>
+                <a href="#" class="sidebar-menu-item" data-view="orders">Meus Pedidos</a>
+                <a href="#" class="sidebar-menu-item" data-view="profile">Meu Perfil</a>
+            </div>
+        </aside>
+
+        <main class="dashboard-main">
+            <div id="dashboard-content">
+                <!-- Conteúdo dinâmico -->
+                <div style="text-align: center; padding: 60px;">
+                    <span style="font-size: 2rem;">🔄</span>
+                    <p>Carregando...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Seu Carrinho</h3>
+            <button class="close-cart" onclick="closeCart()">✕</button>
+        </div>
+        <div id="cart-items-container" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">R$ 0,00</strong>
+            </div>
+            <div class="cart-total" style="margin-top: 8px;">
+                <span>Entrega</span>
+                <strong>R$ 4,90</strong>
+            </div>
+            <div class="cart-total" style="border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 8px;">
+                <span>Total</span>
+                <strong id="cart-total-amount" style="color: var(--primary); font-size: 1.25rem;">R$ 0,00</strong>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="checkout()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- Menu Toggle Mobile -->
+    <button class="menu-toggle-dashboard" onclick="document.querySelector('.dashboard-sidebar').classList.toggle('open')">☰</button>
+
+    <script src="script.js"></script>
+    <script>
+        // Atualizar informações do usuário no dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = Session.getCurrentUser();
+            if (user) {
+                document.getElementById('user-name').textContent = user.name;
+                document.getElementById('user-email').textContent = user.email;
+                document.getElementById('user-avatar').src = user.avatar;
+            }
+        });
+    </script>
+</body>
+</html>

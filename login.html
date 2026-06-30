@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Cafeteria Premium</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23C6A43F'>☕</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            padding: 100px 20px;
+        }
+        .auth-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-2xl);
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-xl);
+        }
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .auth-logo span {
+            font-size: 3rem;
+            filter: drop-shadow(0 0 10px var(--primary-glow));
+        }
+        .auth-card h2 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 1.75rem;
+        }
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+        .form-group {
+            margin-bottom: 24px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+        .form-group input::placeholder {
+            color: var(--text-tertiary);
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-secondary);
+        }
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .demo-credentials {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-top: 32px;
+            font-size: 0.75rem;
+            border: 1px solid var(--border-light);
+        }
+        .demo-credentials strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <img src="assets/img/logo.png" alt="Logo Café" style="width: 80px; height: 80px; object-fit: contain;">
+            </div>
+            <h2>Bem-vindo de volta</h2>
+            <p class="auth-subtitle">Faça login para continuar sua experiência premium</p>
+            
+            <form id="login-form" onsubmit="event.preventDefault(); login(email.value, password.value)">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+            
+            <div class="auth-footer">
+                <p>Não tem uma conta? <a href="register.html">Cadastre-se gratuitamente</a></p>
+            </div>
+            
+            <div class="demo-credentials">
+                <strong>🔑 Credenciais de teste:</strong><br>
+                👑 Admin: admin@cafeteria.com / admin123<br>
+                👤 Cliente: ana@email.com / 123456<br>
+                👤 Cliente: carlos@email.com / 123456
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
